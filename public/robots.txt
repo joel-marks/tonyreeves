@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://tonyrreeves.com/sitemap-index.xml

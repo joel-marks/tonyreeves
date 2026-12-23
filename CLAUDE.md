@@ -1,0 +1,21 @@
+# tonyrreeves.com
+
+Profile site for Tony Reeves, a coach. Built by Joel from the joelbmarks.com theme (December 2026).
+
+## Rules
+1. Work on branches, open PRs with `gh`, and never merge without Joel's approval in chat. A merge to `main` deploys the site.
+2. Never invent facts about Tony. Unknowns stay as [bracketed gaps]; `npm run check:gaps` lists them and blocks a deploy while any remain.
+3. The contact form needs Tony's own OpenSendForm key. Never use the key from joelbmarks.com.
+
+## Stack
+- Astro 7, static, GitHub Pages through GitHub Actions. npm with a committed lockfile. Node 26.
+- Tailwind v4, semantic tokens only, no raw hex in components. No JavaScript framework.
+- Fonts self-hosted through Astro's fonts API: Raleway (logo), Inter (UI and headings), Source Serif 4 (body).
+- Icons: Phosphor through `phosphor-astro`.
+- No runtime third parties except OpenSendForm on the contact page.
+- Look locked to the Paper preset. It follows the reader's light or dark setting. No theme controls or storage.
+
+## Structure
+- Copy: `src/content/pages/*.mdx`. Name, nav, social links and form key: `src/data/site.ts`.
+- `src/theming/` is the shared module from joelbmarks.com. Keep it unchanged except the preset imports in `index.css`.
+- Not carried over: papers, demos, RSS, diagrams, PDFs, style guide.

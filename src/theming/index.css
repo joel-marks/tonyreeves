@@ -1,0 +1,45 @@
+/*
+ * Theming entry point. Import once, from the site's global stylesheet.
+ * A site that never offers a preset can drop its import here.
+ */
+@import './presets/paper.css';
+
+/* Mode picks a side of every light-dark() value. No attribute means system. */
+:root {
+  color-scheme: light dark;
+}
+
+[data-mode='light'] {
+  color-scheme: light;
+}
+
+[data-mode='dark'] {
+  color-scheme: dark;
+}
+
+/*
+ * Component tokens point only at semantic tokens. While a tint is on, tint.ts
+ * gives the ones in its lists the accent's hue, at the lightness they have here.
+ */
+:root {
+  --title: var(--fg);
+  --header-rule: var(--border);
+  --nav-fg: var(--heading);
+  --nav-marker: var(--heading);
+  --toc-marker: var(--heading);
+  --quote-rule: var(--fg);
+  --card-border-hover: var(--border-control);
+  --control-icon: var(--heading);
+  --button-bg: var(--surface);
+  --button-fg: var(--strong);
+  --button-border: var(--border-control);
+  --button-border-hover: var(--strong);
+  --panel-bg: var(--bg);
+  --panel-fg: var(--fg);
+  --panel-border: var(--border-control);
+}
+
+.astro-code {
+  background: var(--code-bg);
+  color: var(--code-fg);
+}
