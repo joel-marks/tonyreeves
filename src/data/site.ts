@@ -10,7 +10,7 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 /** Linked from the footer only. */
@@ -20,14 +20,11 @@ export const socialLinks: (NavLink & { icon: 'linkedin' })[] = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tonyreeves1/', icon: 'linkedin' },
 ];
 
-/**
- * OpenSendForm. The key is a public form identifier, not a secret.
- * Tony's form needs its own key. While it is empty the contact page shows a gap, not a form.
- */
+/** OpenSendForm. The key is a public form identifier, not a secret. */
 export const contactForm = {
-  key: '',
+  key: 'osf_d015bed4aae64802905d2e0f6e93c7ae',
   serviceUrl: 'https://app.opensendform.com',
-  scriptVersion: '0.2.1',
+  scriptVersion: '0.5.4',
 };
 
 /** The site's look. To change it, see src/theming/README.md. */
