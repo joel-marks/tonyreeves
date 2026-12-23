@@ -27,10 +27,6 @@ jobs:
 
       - run: npm ci
 
-      # Stops a deploy while any [bracketed gap] is left in the copy.
-      - name: Gaps in the copy
-        run: npm run check:gaps
-
       - name: Contrast gate
         run: npm run check:contrast
       - name: Raw colours
@@ -51,6 +47,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+      # Last, so everything above is still tested. It stops the deploy while any
+      # [bracketed gap] or the contact form key is missing.
+      - name: Gaps in the copy
+        run: npm run check:gaps
 
   deploy:
     needs: build
