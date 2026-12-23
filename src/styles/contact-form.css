@@ -8,7 +8,7 @@
   --osf-radius: var(--radius);
   --osf-accent: var(--accent);
   --osf-on-accent: var(--on-accent);
-  --osf-surface: var(--surface);
+  --osf-surface: var(--bg);
   --osf-border: var(--border);
   --osf-error: var(--callout-danger);
   --osf-overlay-bg: color-mix(in srgb, var(--bg) 94%, transparent);
@@ -35,7 +35,7 @@
   .osf-dialog,
   .osf-submitted {
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
   }

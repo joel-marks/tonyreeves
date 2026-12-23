@@ -23,7 +23,10 @@ const { key, serviceUrl, scriptVersion } = contactForm;
     data-osf-key={key}
     data-osf-url={serviceUrl}
   >
-    <FormField type="email" name="email" label="Your email" autocomplete="email" required />
+    <div class="who">
+      <FormField type="text" name="name" label="Your name" autocomplete="name" required />
+      <FormField type="email" name="email" label="Your email" autocomplete="email" required />
+    </div>
     <FormField type="textarea" name="message" label="Message" required />
     {/* Honeypot, as OpenSendForm specifies it. */}
     <input type="text" name="_osf_hp" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off" />
@@ -82,11 +85,20 @@ const { key, serviceUrl, scriptVersion } = contactForm;
   form {
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
-    padding: clamp(1.1rem, 4vw, 1.75rem);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
+    gap: 1.25rem;
     font-family: var(--font-sans);
+  }
+
+  .who {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 40rem) {
+    .who {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>
