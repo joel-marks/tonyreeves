@@ -16,8 +16,9 @@ export const navLinks: NavLink[] = [
 /** Linked from the footer only. */
 export const legalLinks: NavLink[] = [{ label: 'Privacy', href: '/privacy/' }];
 
-/** Add LinkedIn here when Tony supplies the address. */
-export const socialLinks: (NavLink & { icon: 'linkedin' })[] = [];
+export const socialLinks: (NavLink & { icon: 'linkedin' })[] = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tonyreeves1/', icon: 'linkedin' },
+];
 
 /**
  * OpenSendForm. The key is a public form identifier, not a secret.

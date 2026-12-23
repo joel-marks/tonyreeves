@@ -12,6 +12,8 @@ const pages = defineCollection({
     description,
     /** The whole <title>, when the usual one says too little to search engines. */
     seoTitle: z.string().max(65).optional(),
+    /** Under the name on the home page. */
+    tagline: z.string().optional(),
     /** The page's h1, when it differs from `title`. */
     heading: z.string().optional(),
     /** Keeps the page out of search engines and the sitemap. */

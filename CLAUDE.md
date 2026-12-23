@@ -6,7 +6,6 @@ Profile site for Tony Reeves, a science communicator and market developer. Built
 1. Work on branches, open PRs with `gh`, and never merge without Joel's approval in chat. A merge to `main` deploys the site.
 2. Never invent facts about Tony. Unknowns stay as [bracketed gaps]; `npm run check:gaps` lists them and blocks a deploy while any remain.
 3. The contact form needs Tony's own OpenSendForm key. Never use the key from joelbmarks.com.
-
 4. The home and about copy is Tony's bio, word for word. Do not edit it without Joel's approval.
 
 ## Stack
@@ -19,7 +18,7 @@ Profile site for Tony Reeves, a science communicator and market developer. Built
 
 ## Structure
 - The home page has no logo in the header, because its h1 is the name. Every other page has it.
-- `src/assets/tony-reeves.png` is a transparent cutout. `Headshot.astro` stands it on a panel in theme colours.
+- `src/assets/tony-reeves.png` is a transparent cutout. The collar and suit shoulders were extended below and beside the original photo so it fits a circle. The face is untouched. `ProfileHeader.astro` puts it beside the name and tagline.
 - Copy: `src/content/pages/*.mdx`. Name, nav, social links and form key: `src/data/site.ts`.
 - `src/theming/` is the shared module from joelbmarks.com. Keep it unchanged except the preset imports in `index.css`.
 - Not carried over: papers, demos, RSS, diagrams, PDFs, style guide.
