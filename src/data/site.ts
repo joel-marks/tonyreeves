@@ -1,4 +1,4 @@
-import { defineThemeSettings } from '../theming/presets.ts';
+import { defineThemeSettings, presetIds } from '../theming/presets.ts';
 
 export const SITE_NAME = 'Tony Reeves';
 export const SITE_LANG = 'en-GB';
@@ -30,9 +30,9 @@ export const contactForm = {
   scriptVersion: '0.2.1',
 };
 
-/** The site's look: Paper colours, following the reader's light or dark setting. Nothing is adjustable. */
+/** The site's look. To change it, see src/theming/README.md. */
 export const themeSettings = defineThemeSettings({
-  preset: { default: 'paper', options: ['paper'], policy: 'locked' },
-  mode: { default: 'system', options: ['light', 'dark', 'system'], policy: 'locked' },
-  tint: { default: 0, policy: 'locked' },
+  preset: { default: 'paper', options: presetIds, policy: 'adjustable' },
+  mode: { default: 'system', options: ['light', 'dark', 'system'], policy: 'adjustable' },
+  tint: { default: 0, policy: 'adjustable' },
 });

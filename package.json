@@ -16,7 +16,8 @@
     "build": "npm run check:colors && npm run lint:css && npm run check:contrast && astro build",
     "render:assets": "node scripts/render-assets.mjs",
     "preview": "astro preview",
-    "check:gaps": "node scripts/check-gaps.mjs"
+    "check:gaps": "node scripts/check-gaps.mjs",
+    "verify:theming": "node scripts/verify-theming.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.5.0",

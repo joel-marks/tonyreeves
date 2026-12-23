@@ -14,11 +14,11 @@ Profile site for Tony Reeves, a science communicator and market developer. Built
 - Fonts self-hosted through Astro's fonts API: Raleway (logo), Inter (UI and headings), Source Serif 4 (body).
 - Icons: Phosphor through `phosphor-astro`.
 - No runtime third parties except OpenSendForm on the contact page.
-- Look locked to the Paper preset. It follows the reader's light or dark setting. No theme controls or storage.
+- Full theming, as on joelbmarks.com: seven presets, a light/dark/system button and an accent tint, all adjustable. Paper is the default. To lock any of them, see `src/theming/README.md`.
 
 ## Structure
 - The home page has no logo in the header, because its h1 is the name. Every other page has it.
 - `src/assets/tony-reeves.png` is a transparent cutout. The collar and suit shoulders were extended below and beside the original photo so it fits a circle. The face is untouched. `ProfileHeader.astro` puts it beside the name and tagline.
 - Copy: `src/content/pages/*.mdx`. Name, nav, social links and form key: `src/data/site.ts`.
-- `src/theming/` is the shared module from joelbmarks.com. Keep it unchanged except the preset imports in `index.css`.
+- `src/theming/` is the shared module from joelbmarks.com. Keep it identical to that one. The style guide its README mentions was not carried over; choose a look in Display settings instead.
 - Not carried over: papers, demos, RSS, diagrams, PDFs, style guide.
