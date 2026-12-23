@@ -2,7 +2,8 @@
 /**
  * Logo, main nav, social links, display settings and the mode button.
  *
- * The home page has no logo, because its h1 is the same name.
+ * On the home page the h1 is the same name, so the logo stays hidden until the
+ * h1 has scrolled away. Every other page always shows it.
  *
  * On narrow screens the links move into MobileNav.
  */
@@ -20,7 +21,14 @@ const current = (href: string) => (href === Astro.url.pathname ? 'page' : undefi
 
 <StickyHeader>
   <header class="bar">
-    {!isHome && <a class="logo" href="/">{SITE_NAME}</a>}
+    <a
+      class:list={['logo', isHome && 'await-heading']}
+      href="/"
+      aria-hidden={isHome ? 'true' : undefined}
+      tabindex={isHome ? -1 : undefined}
+    >
+      {SITE_NAME}
+    </a>
 
     <nav class="links" aria-label="Main">
       <ul>
@@ -50,6 +58,12 @@ const current = (href: string) => (href === Astro.url.pathname ? 'page' : undefi
   </header>
 </StickyHeader>
 
+<script>
+  import { revealAfterHeading } from '../../lib/heading-reveal';
+
+  revealAfterHeading({ heading: 'main h1', logo: '.logo.await-heading', header: 'sticky-header', distance: 48 });
+</script>
+
 <style>
   .bar {
     --panel-top: calc(var(--header-height) + 0.5rem);
@@ -77,6 +91,26 @@ const current = (href: string) => (href === Astro.url.pathname ? 'page' : undefi
     /* Gives way on the narrowest screens, so the header stays on one row. */
     font: 300 clamp(1.125rem, 0.45rem + 4vw, 1.425rem) / 1.6 var(--font-logo);
     white-space: nowrap;
+  }
+
+  .await-heading {
+    opacity: 0;
+    visibility: hidden;
+    /* Hidden only once it has faded out. */
+    transition: opacity 200ms ease-out, visibility 0s 200ms;
+  }
+
+  .await-heading.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 200ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .await-heading,
+    .await-heading.is-shown {
+      transition: none;
+    }
   }
 
   .links,

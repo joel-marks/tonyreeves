@@ -18,7 +18,7 @@ Profile site for Tony Reeves, a science communicator and market developer. Built
 
 ## Structure
 - There is no contact page. The form is on the home page at `/#contact`, and the nav links to it.
-- The home page has no logo in the header, because its h1 is the name. Every other page has it.
+- On the home page the logo in the header stays hidden until the h1 has scrolled away, then fades in (`src/lib/heading-reveal.ts`). Every other page always shows it.
 - `src/assets/tony-reeves.png` is a transparent cutout. The collar and suit shoulders were extended below and beside the original photo so it fits a circle. The face is untouched. `ProfileHeader.astro` puts it beside the name and tagline.
 - Copy: `src/content/pages/*.mdx`. Name, nav, social links and form key: `src/data/site.ts`.
 - `src/theming/` is the shared module from joelbmarks.com. Keep it identical to that one. The style guide its README mentions was not carried over; choose a look in Display settings instead.
