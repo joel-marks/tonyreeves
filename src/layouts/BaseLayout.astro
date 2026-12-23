@@ -13,6 +13,8 @@ import ThemeHead from '../theming/ThemeHead.astro';
 interface Props {
   /** Left out on the home page, whose title is the site name alone. */
   title?: string;
+  /** Replaces the whole document title. */
+  seoTitle?: string;
   description: string;
   type?: 'website' | 'article';
   noindex?: boolean;
@@ -20,8 +22,8 @@ interface Props {
   updated?: Date;
 }
 
-const { title, description, ...seo } = Astro.props;
-const documentTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const { title, seoTitle, description, ...seo } = Astro.props;
+const documentTitle = seoTitle ?? (title ? `${title} | ${SITE_NAME}` : SITE_NAME);
 ---
 
 <!doctype html>

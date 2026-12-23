@@ -2,6 +2,8 @@
 /**
  * Logo, main nav, social links, display settings and the mode button.
  *
+ * The home page has no logo, because its h1 is the same name.
+ *
  * On narrow screens the links move into MobileNav.
  */
 import { SITE_NAME, navLinks, socialLinks, themeSettings } from '../../data/site';
@@ -10,12 +12,15 @@ import MobileNav from './MobileNav.astro';
 import SocialIcon from './SocialIcon.astro';
 import StickyHeader from './StickyHeader.astro';
 
+const isHome = Astro.url.pathname === '/';
+/** False when the wide header has nothing after the nav. */
+const hasActions = socialLinks.length > 0 || Object.values(themeSettings).some(({ policy }) => policy === 'adjustable');
 const current = (href: string) => (href === Astro.url.pathname ? 'page' : undefined);
 ---
 
 <StickyHeader>
   <header class="bar">
-    <a class="logo" href="/">{SITE_NAME}</a>
+    {!isHome && <a class="logo" href="/">{SITE_NAME}</a>}
 
     <nav class="links" aria-label="Main">
       <ul>
@@ -31,7 +36,7 @@ const current = (href: string) => (href === Astro.url.pathname ? 'page' : undefi
       </ul>
     </nav>
 
-    <div class="actions">
+    <div class:list={['actions', !hasActions && 'narrow-only']}>
       {
         socialLinks.map(({ label, href, icon }) => (
           <a class="social" href={href} aria-label={label}>
@@ -131,8 +136,13 @@ const current = (href: string) => (href === Astro.url.pathname ? 'page' : undefi
       margin-inline-start: 0;
     }
 
+    .actions.narrow-only {
+      display: none;
+    }
+
     .links {
       display: block;
+      margin-inline-start: auto;
     }
 
     .social {

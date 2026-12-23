@@ -10,6 +10,8 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     description,
+    /** The whole <title>, when the usual one says too little to search engines. */
+    seoTitle: z.string().max(65).optional(),
     /** The page's h1, when it differs from `title`. */
     heading: z.string().optional(),
     /** Keeps the page out of search engines and the sitemap. */

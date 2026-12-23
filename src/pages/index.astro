@@ -1,9 +1,12 @@
 ---
+import portrait from '../assets/tony-reeves.png';
 import JsonLd from '../components/seo/JsonLd.astro';
+import Headshot from '../components/content/Headshot.astro';
 import EntryPage from '../layouts/EntryPage.astro';
 import { person } from '../lib/schema';
 ---
 
 <EntryPage id="home">
-  <JsonLd slot="head" data={person(Astro.site!)} />
+  <Headshot slot="before" />
+  <JsonLd slot="head" data={person(Astro.site!, portrait.src)} />
 </EntryPage>

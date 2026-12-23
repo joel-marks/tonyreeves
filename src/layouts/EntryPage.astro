@@ -10,16 +10,18 @@ interface Props {
 const entry = await getEntry('pages', Astro.props.id);
 if (!entry) throw new Error(`No page called "${Astro.props.id}" in src/content/pages.`);
 const { Content } = await render(entry);
-const { title, heading, description, noindex } = entry.data;
+const { title, seoTitle, heading, description, noindex } = entry.data;
 ---
 
 <PageLayout
   title={Astro.props.id === 'home' ? undefined : title}
+  seoTitle={seoTitle}
   heading={heading ?? title}
   description={description}
   noindex={noindex}
 >
   <slot name="head" slot="head" />
+  <slot name="before" slot="before" />
   <Content />
   <slot slot="after" />
 </PageLayout>

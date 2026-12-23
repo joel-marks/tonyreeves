@@ -1,0 +1,41 @@
+---
+/**
+ * The home page portrait: a transparent cutout standing on a panel in theme
+ * colours, so it suits light and dark. The photo is cropped at the shoulders,
+ * so it always meets the panel's sides and bottom edge.
+ */
+import { Image } from 'astro:assets';
+import portrait from '../../assets/tony-reeves.png';
+import { SITE_NAME } from '../../data/site';
+---
+
+<div class="headshot">
+  <Image src={portrait} alt={SITE_NAME} widths={[208, 416]} sizes="13rem" loading="eager" fetchpriority="high" />
+</div>
+
+<style>
+  .headshot {
+    width: 11rem;
+    margin-bottom: 1.75rem;
+    padding-top: 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(color-mix(in oklab, var(--accent) 6%, var(--surface)), color-mix(in oklab, var(--accent) 24%, var(--surface)));
+  }
+
+  .headshot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Beside the text, as in Tony's printed bio. */
+  @media (min-width: 40rem) {
+    .headshot {
+      float: right;
+      width: 13rem;
+      margin: 0.4rem 0 1.5rem 2rem;
+    }
+  }
+</style>
