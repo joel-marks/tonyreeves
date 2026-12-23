@@ -4,7 +4,6 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { contactForm } from '../src/data/site.ts';
 import { browser, root, serve } from './browser.mjs';
 
 const dist = join(root, 'dist');
@@ -17,12 +16,10 @@ async function visit(path, options) {
   const page = await context.newPage();
   const problems = [];
   page.on('pageerror', (error) => problems.push(error.message));
-  page.on('console', (message) => message.type() === 'error' && !message.location().url.startsWith(contactForm.serviceUrl) && problems.push(message.text()));
+  page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
   // Only dist/ answers. Nothing reaches the network.
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url());
-    // The contact form's script is not needed for a picture.
-    if (url.origin === contactForm.serviceUrl) return route.abort('blockedbyclient');
     if (url.origin !== site) {
       problems.push(`asked for ${url.href}`);
       return route.abort();

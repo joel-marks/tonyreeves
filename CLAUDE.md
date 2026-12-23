@@ -13,7 +13,7 @@ Profile site for Tony Reeves, a science communicator and market developer. Built
 - Tailwind v4, semantic tokens only, no raw hex in components. No JavaScript framework.
 - Fonts self-hosted through Astro's fonts API: Raleway (logo), Inter (UI and headings), Source Serif 4 (body).
 - Icons: Phosphor through `phosphor-astro`.
-- No runtime third parties except OpenSendForm in the contact form on the home page.
+- No runtime third parties except OpenSendForm in the contact form on the home page, which loads its script only when someone enters the form.
 - Full theming, as on joelbmarks.com: seven presets, a light/dark/system button and an accent tint, all adjustable. Paper is the default. To lock any of them, see `src/theming/README.md`.
 
 ## Structure
