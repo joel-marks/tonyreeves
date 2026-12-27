@@ -7,6 +7,7 @@ Profile site for Tony Reeves, a science communicator and market developer. Built
 2. Never invent facts about Tony. Unknowns stay as [bracketed gaps]; `npm run check:gaps` lists them and blocks a deploy while any remain.
 3. The contact form uses Tony's own OpenSendForm key, in `src/data/site.ts`. Never use the key from joelbmarks.com.
 4. The home and about copy is Tony's bio, word for word. Do not edit it without Joel's approval.
+5. read https://opensendform.com/osf-integration.md before touching the form
 
 ## Stack
 - Astro 7, static, GitHub Pages through GitHub Actions. npm with a committed lockfile. Node 26.

@@ -12,6 +12,8 @@ interface Props {
   icon?: (props: HTMLAttributes<'svg'>) => any;
   /** Opens the link in a new tab. */
   newTab?: boolean;
+  /** Buttons only. */
+  disabled?: boolean;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
   variant = 'default',
   icon: Icon,
   newTab = false,
+  disabled = false,
 } = Astro.props;
 
 const classes = ['button', size, variant];
@@ -34,7 +37,7 @@ const classes = ['button', size, variant];
       {newTab && <span class="sr-only">(opens in a new tab)</span>}
     </a>
   ) : (
-    <button type={type} class:list={classes}>
+    <button type={type} class:list={classes} disabled={disabled}>
       {Icon && <Icon width="1em" height="1em" aria-hidden="true" />}
       <slot />
     </button>
