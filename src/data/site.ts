@@ -24,7 +24,6 @@ export const socialLinks: (NavLink & { icon: 'linkedin' })[] = [
 export const contactForm = {
   key: 'osf_d015bed4aae64802905d2e0f6e93c7ae',
   serviceUrl: 'https://app.opensendform.com',
-  scriptVersion: '0.5.4',
 };
 
 /** The site's look. To change it, see src/theming/README.md. */

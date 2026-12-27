@@ -18,12 +18,15 @@
   --osf-error: var(--callout-danger);
   --osf-overlay-bg: color-mix(in srgb, var(--bg) 94%, transparent);
 
-  .osf-cf {
-    margin: 0 0 1.15rem;
+  /* Turnstile and the button, side by side or stacked. */
+  .osf-row {
+    gap: 1.25rem;
   }
 
+  [data-osf-note],
   .osf-form-error,
-  .osf-field-error {
+  .osf-field-error,
+  .osf-line {
     margin: 0;
     font: 400 0.85rem/1.5 var(--font-sans);
   }
@@ -58,6 +61,38 @@
   }
 
   .osf-btn:hover {
+    border-color: var(--button-border-hover);
+  }
+
+  /* Shown when the form cannot connect or send. */
+  .osf-panel {
+    margin: 1.25rem 0 0;
+    padding: 1rem 1.1rem;
+    background: var(--form-bg);
+    color: var(--fg);
+    font: 400 0.95rem/1.5 var(--font-sans);
+  }
+
+  .osf-panel strong {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  .osf-panel p {
+    margin: 0.4rem 0 1rem;
+  }
+
+  .osf-panel :is(button, a) {
+    padding: 0.625rem 1.125rem;
+    border-color: var(--button-border);
+    background: var(--button-bg);
+    color: var(--button-fg);
+    font: 500 0.95rem/1.2 var(--font-sans);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .osf-panel :is(button, a):hover {
     border-color: var(--button-border-hover);
   }
 }
