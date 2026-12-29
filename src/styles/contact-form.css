@@ -1,5 +1,5 @@
 /*
- * What OpenSendForm's script adds to the contact form.
+ * What openSendForm adds to the contact form: messages and the confirmation.
  *
  * Its own styles arrive later and unlayered, so these rules win on
  * specificity. Turnstile itself is an iframe and cannot be styled.
@@ -13,20 +13,17 @@
   --osf-radius: var(--radius);
   --osf-accent: var(--accent);
   --osf-on-accent: var(--on-accent);
-  --osf-surface: var(--form-bg);
   --osf-border: var(--border);
   --osf-error: var(--callout-danger);
-  --osf-overlay-bg: color-mix(in srgb, var(--bg) 94%, transparent);
 
-  /* Turnstile and the button, side by side or stacked. */
-  .osf-row {
-    gap: 1.25rem;
+  .osf-line {
+    margin: 1.25rem 0 0;
+    color: var(--fg);
+    font: 400 0.95rem/1.5 var(--font-sans);
   }
 
-  [data-osf-note],
   .osf-form-error,
-  .osf-field-error,
-  .osf-line {
+  .osf-field-error {
     margin: 0;
     font: 400 0.85rem/1.5 var(--font-sans);
   }
@@ -40,16 +37,8 @@
     outline-color: var(--osf-error);
   }
 
-  .osf-dialog,
-  .osf-submitted {
-    border: 1px solid var(--border);
-    background: var(--form-bg);
-    color: var(--fg);
-    font-family: var(--font-sans);
-  }
-
-  .osf-dialog h2,
-  .osf-submitted h2 {
+  /* The confirmation, in place of the form. */
+  .osf-sent h2 {
     font-size: 1.25rem;
     font-weight: 600;
   }
@@ -61,38 +50,6 @@
   }
 
   .osf-btn:hover {
-    border-color: var(--button-border-hover);
-  }
-
-  /* Shown when the form cannot connect or send. */
-  .osf-panel {
-    margin: 1.25rem 0 0;
-    padding: 1rem 1.1rem;
-    background: var(--form-bg);
-    color: var(--fg);
-    font: 400 0.95rem/1.5 var(--font-sans);
-  }
-
-  .osf-panel strong {
-    color: var(--heading);
-    font-weight: 600;
-  }
-
-  .osf-panel p {
-    margin: 0.4rem 0 1rem;
-  }
-
-  .osf-panel :is(button, a) {
-    padding: 0.625rem 1.125rem;
-    border-color: var(--button-border);
-    background: var(--button-bg);
-    color: var(--button-fg);
-    font: 500 0.95rem/1.2 var(--font-sans);
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .osf-panel :is(button, a):hover {
     border-color: var(--button-border-hover);
   }
 }
