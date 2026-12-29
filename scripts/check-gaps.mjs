@@ -5,8 +5,9 @@
  * unfinished site can be previewed but not deployed.
  */
 import { globSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const gaps = globSync('src/content/**/*.mdx', { cwd: root })
   .sort()
   .flatMap((file) =>
